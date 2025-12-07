@@ -1,0 +1,68 @@
+proxies:
+  - name: "vless-reality"
+    type: vless
+    server: 154.3.39.69
+    port: 443
+    uuid: 2ecf645e-9376-4db1-f112-894d36fd558d
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    client-fingerprint: chrome
+    servername: go.microsoft.com
+    reality-opts:
+      public-key: P5MqpMJHVj8U8cJVxky5hyE5cRk2kXrZeCf4i7F2nGo
+      short-id: 94026531
+
+  - name: "Main-server-hysteria2"
+    type: hysteria2
+    server: 154.3.39.69
+    port: 443
+    password: "N2UrKzHS5O"
+    sni: ts1.tc.mm.bing.net
+    skip-cert-verify: true
+    fast-open: false
+
+  - name: "trojan-ws"
+    type: trojan
+    server: 154.3.39.69
+    port: 47604
+    password: "N2UrKzHS5O"
+    network: ws
+    ws-opts:
+      path: "/abc"
+      headers:
+        Host: catalog.gamepass.com
+    alpn:
+      - h3
+      - h2
+      - http/1.1
+    sni: www.apple.com
+    skip-cert-verify: true
+    tls: true
+
+  - name: "tuic"
+    type: tuic
+    server: 154.3.39.69
+    port: 52663
+    uuid: 2ecf645e-9376-4db1-f112-894d36fd558d
+    password: "N2UrKzHS5O"
+    sni: www.apple.com
+    skip-cert-verify: true
+    alpn:
+      - h3
+      - h2
+      - http/1.1
+    congestion-controller: bbr
+
+proxy-groups:
+  - name: "Auto"
+    type: select
+    proxies:
+      - vless-reality
+      - Main-server-hysteria2
+      - trojan-ws
+      - tuic
+
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,Auto
